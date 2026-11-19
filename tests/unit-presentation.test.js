@@ -16,8 +16,8 @@ for(const [width,size] of [[667,24],[1280,46]]) for(const count of [2,8,16,30]){
   const units=Array.from({length:count},(_,i)=>({key:i%7===0?'knight':i%9===0?'golem':'warrior',x:width/2+(i%3-1)*2,y:300,ud:{},visualSlot:i+1}));
   const before=JSON.stringify(units),arranged=scope.arrangeUnitPresentation(units,size);
   assert.equal(JSON.stringify(units),before);assert.equal(arranged.length,count);
-  const boxes=arranged.map(a=>({x:a.unit.x+a.dx,width:size*(a.unit.key==='knight'?2.5:a.unit.key==='golem'?1.8:1.4)*a.scale}));
-  separation(boxes,`castle ${width} ${count}`);assert(boxes.every(a=>a.x-a.width/2>=scope.G.p.w+4-1e-6&&a.x+a.width/2<=scope.G.e.x-4+1e-6));assert(arranged.every(a=>a.dy>=0&&a.scale>0&&a.scale<=1));
+  assert(arranged.every(a=>a.dx===0&&a.dy===0&&a.scale===1), 'castle actors must render at simulation coordinates');
+  assert(arranged.every((a,i)=>i===0||arranged[i-1].unit.y<=a.unit.y), 'draw order follows actual depth');
   const people=Array.from({length:count},(_,i)=>({id:i+1,kind:['bike','cart','heavy','dres'][i%4],x:.5+(i%3-1)*.001,lane:i%3,hp:100}));
   const original=JSON.stringify(people),s=tactics.actorScale(width===667?375:720),estate=tactics.layoutEstateActors(people,width,s);
   assert.equal(JSON.stringify(people),original);assert.equal(estate.length,count);separation(estate,`estate ${width} ${count}`);

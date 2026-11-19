@@ -27,8 +27,8 @@ window.__QA = {
     var ok=true,frames=0,sz=getUnitDrawSize();
     for(var f=0;f<90;f++){tick(1/30);if(f%5)continue;var before=JSON.stringify(G.units.map(function(u){return [u.x,u.y,u.hp,u.state,u.vx];})),arr=arrangeUnitPresentation(G.units,sz).filter(function(p){return !p.unit.ud.cannon;});
       if(before!==JSON.stringify(G.units.map(function(u){return [u.x,u.y,u.hp,u.state,u.vx];})))ok=false;
-      arr=arr.map(function(p){var u=p.unit,w=sz*(u.key==='knight'?2.5:u.ud.boss?3.5:u.key==='golem'?1.8:1.4)*p.scale;return {x:u.x+p.dx,w:w,dy:p.dy};}).sort(function(a,b){return a.x-b.x;});
-      for(var i=1;i<arr.length;i++)if(arr[i].x-arr[i-1].x+1e-6<(arr[i].w+arr[i-1].w)/2||arr[i].dy<0)ok=false;frames++;
+      if(arr.some(function(p){return p.dx!==0||p.dy!==0||p.scale!==1;}))ok=false;
+      frames++;
     }
     render();return {ok:ok,frames:frames};
   },
