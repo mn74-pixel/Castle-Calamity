@@ -98,6 +98,7 @@ window.__QA = {
   estateRainScene: function(ice){estateFixture(3);G.estate.weather=null;G.estate.rain=!ice;G.estate.ice=!!ice;G.estate.ai=1e6;ESTATE.buy(G,'thief',true);var u=G.estate.units[0];u.x=.5;u.lane=1;u.moving=true;window.CASTLE_ESTATE_TACTICS.tick(G,.3,castleDmg);G.estate.time=3;var before=JSON.stringify(G.estate);render();return {pure:before===JSON.stringify(G.estate),slip:u.slip>0};},
   estateAmbientScene: function(time){estateFixture(8);G.estate.ambient={start:50,enabled:true,lampSeed:0};G.estate.tactics.clock=time;G.estate.segmentFlash=0;var before=JSON.stringify(G);render();return before===JSON.stringify(G);},
   estateAmbientAudit: function(){estateFixture(8);G.estate.ambient={start:50,enabled:true,lampSeed:0};function at(t){G.estate.tactics.clock=t;return ESTATE.ambientPose(G);}var off=at(2).light===0,on=at(8).light===1,entry=at(50).approach===0,bump=at(54.1).tilt!==0,back=at(60).approach<at(56).approach,exit=!at(62).visible;return off&&on&&entry&&bump&&back&&exit;},
+  pauseTapAudit: function(){launchTestLevel('medieval',0);var veil=document.getElementById('pause');togglePause();var stopped=PAUSED&&veil.style.display==='flex';veil.dispatchEvent({type:'click'});var resumed=!PAUSED&&veil.style.display==='none';veil.dispatchEvent({type:'click'});return {stopped:stopped,resumed:resumed,stays:!PAUSED};},
   estateSnackLabel: function(){estateFixture(8);ESTATE.updateCards(document,G,'pl',false);return document.getElementById('estate_name_food').textContent;},
   estateLightingScene: function(time){estateFixture(9);G.estate.time=time;var before=JSON.stringify(G.estate);render();render();return before===JSON.stringify(G.estate);},
   estateNewSquadScene: function(){estateFixture(9);G.estate.ai=1e6;var ids=window.CASTLE_ESTATE_TACTICS.roster(9);ids.forEach(function(id,i){G.estate.tactics.p=0;ESTATE.buy(G,id,true);var u=G.estate.units[G.estate.units.length-1];u.x=.30+i*.13;u.walk=i;u.moving=true;});render();return G.estate.units.map(function(u){return u.kind;});},
@@ -520,7 +521,7 @@ window.__QA = {
   updateGags: function(dt){updateAbsurdGags(dt);return G.gags.length;},
   levelGag: function(level){var old=Math.random;Math.random=function(){return 0;};load(level-1);G.gagShown=false;G.gags=[];spawnAbsurdGag();var type=G.gags[0]&&G.gags[0].type;Math.random=old;return type;},
   repeatGag: function(){var before=G.gags.length;G.gags=[];return {before:before,spawned:spawnAbsurdGag(),after:G.gags.length};},
-  cast: function(name){G.p.gold=9999;LI=Math.max(LI,5);castAbility(name);return {projs:G.projs.length,freeze:G.freezeField,arrowFx:!!G.arrowRainFx,freezeBurst:!!G.freezeBurst,rallyFx:!!G.rallyFx};},
+  cast: function(name){G.p.gold=9999;LI=Math.max(LI,5);castAbility(name);return {projs:G.projs.length,queued:G.rainQueue.length,freeze:G.freezeField,arrowFx:!!G.arrowRainFx,freezeBurst:!!G.freezeBurst,rallyFx:!!G.rallyFx};},
   audioAudit: function(){
     SFX_LAST={};AUDIO_VOICES=[];initAudio();SFX.bow();SFX.crossbow();SFX.spear();SFX.musket();SFX.cannon();SFX.arrowRain();SFX.freeze();SFX.rally();SFX.bossIntro("moon");SFX.bossPhase("demon",3);
     return {enabled:SFX_ON,master:AUDIO_SETTINGS.master,motifs:AUDIO_SETTINGS.motifs,keys:["bow","crossbow","spear","musket","cannon","arrowRain","freeze","rally","bossIntro","bossPhase"].filter(function(k){return typeof SFX[k]==="function";}),started:AC&&AC.starts||0};
@@ -575,9 +576,64 @@ window.__QA = {
   ,formationAudit: function(){
     load(6);G.tutorialMode=true;G.gagShown=true;G.units=[];G.p.gold=9999;
     var back=this.addUnit("warrior",true,W*.42),front=this.addUnit("warrior",true,W*.42+4);
-    back.state="march";front.state="march";back.vx=34;front.vx=34;
+    back.state="march";front.state="march";back.vx=34;front.vx=34;back.lane=front.lane=0;
     resolveFriendlyFormation();
     return {gap:front.x-back.x,min:10*combatScale(),backVx:back.vx,frontX:front.x,backX:back.x};
+  }
+  ,cleanField: function(idx){load(idx);G.tutorialMode=true;G.gagShown=true;G.units=[];G.projs=[];G.p.gold=G.e.gold=0;G.aiT=-1e9;G.aiNextMs=1e12;G.lv.passiveP=G.lv.passiveE=0;}
+  ,rainClockAudit: function(){
+    this.cleanField(4);LI=Math.max(LI,5);abilityCooldowns.arrowRain=0;castAbility("arrowRain");
+    PAUSED=true;for(var i=0;i<30;i++)advanceSimulation(1/60);var paused=G.rainQueue.length;PAUSED=false;
+    var fired=0;for(i=0;i<90;i++){tick(1/60);fired=Math.max(fired,G.projs.length);}
+    return {paused:paused,left:G.rainQueue.length,fired:fired};
+  }
+  ,endScreenAudit: function(){
+    var old=showEnd,calls=[];showEnd=function(w){calls.push(w);};
+    this.cleanField(0);G.e.hp=0;for(var i=0;i<60;i++)tick(1/60);var early=calls.length;
+    for(i=0;i<240;i++)tick(1/60);var shown=calls.length,won=calls[0];
+    calls=[];this.cleanField(0);G.e.hp=0;for(i=0;i<30;i++)tick(1/60);var quitShown=finishBattle();finishBattle();
+    showEnd=old;return {early:early,shown:shown,won:won,quitShown:quitShown?calls.length:0,quitKeepsBattle:!!G};
+  }
+  ,antiJamAudit: function(){
+    var out={},self=this,cs;
+    [true,false].forEach(function(isP){
+      self.cleanField(6);cs=combatScale();
+      var dir=isP?1:-1,at=function(p){return isP?W*p:W*(1-p);};
+      // Nieruchomi sojusznicy na wszystkich trzech ścieżkach.
+      for(var l=0;l<3;l++){var a=self.addUnit("archer",isP,at(.45));a.lane=l;a.frozen=1e6;}
+      var w=self.addUnit("warrior",isP,at(.40));w.state="march";
+      for(var i=0;i<60*8&&w.state!=="dead";i++)tick(1/60);
+      out[isP?"passesP":"passesE"]=w.state==="dead"||(w.x-at(.45))*dir>30*cs;
+    });
+    out.siege={};
+    [true,false].forEach(function(isP){
+      self.cleanField(6);G.e.hp=G.e.max=G.p.hp=G.p.max=1e7;
+      for(var i=0;i<24;i++){var u=self.addUnit(["warrior","archer","golem","pikeman","monk","spearman"][i%6],isP,isP?G.e.x-60-i*4:G.p.x+G.p.w+60+i*4);u.state="march";u.qx=u.x;u.still=0;}
+      var worst=0;
+      for(var t=0;t<60*20;t++){tick(1/60);G.units.forEach(function(u){if(u.state==="dead")return;if(Math.abs(u.x-u.qx)>4){u.qx=u.x;u.still=0;}else{u.still+=1/60;worst=Math.max(worst,u.still);}});}
+      out.siege[isP?"p":"e"]=G.units.length?99:worst;
+    });
+    self.cleanField(6);var ar=self.addUnit("archer",true,G.p.x+G.p.w+4),foe=self.addUnit("warrior",false,G.p.x+G.p.w+14);
+    foe.hp=foe.max=ar.hp=ar.max=1e6;ar.state=foe.state="fight";ar.tgt=foe;foe.tgt=ar;out.inside=true;
+    for(var i=0;i<600;i++){tick(1/60);if(ar.x<G.p.x+G.p.w||foe.x<G.p.x+G.p.w)out.inside=false;}
+    self.cleanField(11);var boss=self.addUnit("demonking",false,G.e.x-10);boss.state="march";boss.x=G.e.x+40;keepOnBattlefield(boss);out.bossInFront=boss.x<G.e.x;
+    self.cleanField(6);var g=self.addUnit("warrior",true,G.e.x-5*combatScale()),b=self.addUnit("archer",false,G.e.x-2);g.state="march";b.y=G.GY+90;
+    var before=G.e.hp;for(i=0;i<60;i++)tick(1/60);out.gateStrike=G.e.hp<before;
+    return out;
+  }
+  ,physicsAudit: function(){
+    this.cleanField(6);var l=this.addUnit("archer",true,W*.4),h=this.addUnit("golem",true,W*.5),e=this.addUnit("archer",false,W*.6);
+    dmgUnit(l,20,{isP:false});dmgUnit(h,20,{isP:false});dmgUnit(e,20,{isP:true});
+    var out={light:Math.abs(l.kick),heavy:Math.abs(h.kick),symmetric:l.kick<0&&Math.abs(l.kick+e.kick)<1e-9};
+    this.cleanField(6);var u=this.addUnit("warrior",true,W*.5);dmgUnit(u,1e5,{isP:false});
+    for(var i=0;i<48;i++)tick(1/60);
+    out.lies=u.fallRot<-1.3&&u.x<W*.5;out.onGround=Math.abs(u.fallY)<.01;for(i=0;i<40;i++)tick(1/60);out.gone=G.units.indexOf(u)<0;
+    this.cleanField(6);var a=this.addUnit("warrior",true,W*.5),t=this.addUnit("warrior",false,W*.5+14);
+    a.hp=a.max=t.hp=t.max=1e6;a.state="fight";a.tgt=t;t.frozen=1e6;a.acd=.5;var hits=[],peak=1,hp=t.hp;
+    for(i=0;i<60*12;i++){tick(1/60);if(t.hp<hp){hp=t.hp;hits.push(i/60);peak=Math.min(peak,Math.sin(a.atkPhase*Math.PI));}}
+    out.peak=peak;out.hits=hits.length;var gaps=hits.slice(1).map(function(v,k){return v-hits[k];}),base=1.5-(a.ud.tier||0)*.15;
+    out.gaps=gaps;out.sameTempo=gaps.length>2&&gaps.every(function(v){return v>=base-.03&&v<=base+.45;});
+    return out;
   }
   ,battleIntelAudit: function(){
     load(6);G.tutorialMode=true;G.gagShown=true;G.units=[];G.projs=[];G.p.gold=9999;
@@ -1376,7 +1432,23 @@ qa.restoreMedieval();
 qa.viewport(640,360,1);
 
 qa.load(4); const rain = qa.cast("arrowRain");
-check(rain.projs === 30 && rain.arrowFx, "Deszcz Strzał: 3 fale / 30 strzał");
+check(rain.queued === 30 && rain.arrowFx, "Deszcz Strzał: 3 fale / 30 strzał");
+const pauseTap=qa.pauseTapAudit();
+check(pauseTap.stopped&&pauseTap.resumed&&pauseTap.stays,"Dotknięcie ekranu pauzy wznawia bitwę także bez klawiatury");
+const rainClock=qa.rainClockAudit();
+check(rainClock.paused===30&&rainClock.left===0&&rainClock.fired>=10,"Deszcz Strzał czeka razem z pauzą i spada według czasu bitwy");
+const endOnce=qa.endScreenAudit();
+check(endOnce.early===0&&endOnce.shown===1&&endOnce.won===true&&endOnce.quitShown===1&&endOnce.quitKeepsBattle,"plansza końca pojawia się raz, a wyjście przed nią nie gubi wygranej");
+const jam=qa.antiJamAudit();
+check(jam.passesP&&jam.passesE,"wojownik mija stojących sojuszników i dochodzi do walki po obu stronach");
+check(jam.inside,"cofający się i odrzuceni żołnierze nie wchodzą w zamek ani za ekran");
+check(jam.bossInFront,"boss pozostaje przed własnym zamkiem, gdzie można go trafić");
+check(jam.gateStrike,"żołnierz przy samej bramie uderza w mur zamiast czekać");
+check(jam.siege.p<=2.5&&jam.siege.e<=2.5,"tłum 24 żołnierzy przy bramie nie stoi dłużej niż 2,5 s");
+const physics=qa.physicsAudit();if(process.env.QA_DEBUG)console.log(JSON.stringify(physics));
+check(physics.light>physics.heavy*2&&physics.symmetric,"odrzut zależy od masy i działa tak samo po obu stronach");
+check(physics.lies&&physics.onGround&&physics.gone,"trafiony żołnierz pada w stronę uderzenia, leży na ziemi i znika");
+check(physics.peak>.85&&physics.sameTempo,"cios trafia w szczycie zamachu bez zmiany tempa ataku");
 qa.load(4); const frost = qa.cast("freeze");
 check(approx(frost.freeze, 3.8)&&frost.freezeBurst, "Mróz trwa 3,8 s i ma osobną falę lodu");
 qa.load(4); const rallyCast=qa.cast("rally");
