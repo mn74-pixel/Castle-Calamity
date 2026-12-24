@@ -515,3 +515,13 @@ Status: **wdrożone do testu gracza**
 - sylwetki dorosłych zostały przebudowane z linii na bryły o czytelnych proporcjach,
 - główny bohater zachowuje większą skalę oraz czytelną twarz, ale korzysta z tego samego języka materiałów i oświetlenia,
 - wszystkie wcześniejsze mechaniki Osiedla pozostają zachowane.
+
+
+## v8.26 — bitwa bez korka
+
+Status: **wdrożone i sprawdzone automatycznie**, telefon do testu gracza
+
+- trzy tory marszu usuwają kolejkę pod zamkiem na wszystkich 34 poziomach,
+- odrzut, upadek i zamach poprawiają czucie ciosu bez zmiany tempa walki,
+- pauza na telefonie wraca do gry po dotknięciu ekranu,
+- następny krok: test na prawdziwym telefonie i ocena trudności poziomów 11 i 12.
