@@ -1,5 +1,17 @@
 # Changelog
 
+## 8.26.0 — bitwa bez korka
+
+- trzy tory marszu; zablokowana jednostka zmienia tor albo przechodzi obok, więc pod zamkiem nie powstaje kolejka,
+- jednostki nie wchodzą w mury i poza ekran; boss zostaje przed swoim zamkiem,
+- pauzę można zakończyć dotknięciem ekranu,
+- Deszcz Strzał i ekran końca bitwy działają w czasie bitwy; wygrana nie przepada przy szybkim wyjściu,
+- odrzut zależny od masy, upadek poległych w kierunku ciosu, zamach przed trafieniem bez zmiany tempa ataku,
+- krótki wstrząs przy najcięższych trafieniach z limitem i poszanowaniem ustawienia ograniczonego ruchu,
+- nowe chmury, miękki dym, wydeptana droga, kurz spod stóp, spokojniejsze ślady walki,
+- zamek wroga: poziom 10 średniowiecza 3400 → 3000, poziom 11 3600 → 3200,
+- liczba nad celem trafionym odłamkiem pokazuje faktyczne obrażenia; poprawiono lot ptaków z walącego się zamku.
+
 ## 8.4.0 — powrót osiedlowego rozdziału
 
 - przywrócono 12 scen Osiedla jako rozdział dostępny bezpośrednio z menu; historyczna kampania i naprawiony importer zdjęć są zachowane,
