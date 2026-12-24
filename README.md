@@ -1,5 +1,25 @@
 # Castle Calamity
 
+### v8.26.0 — bitwa bez korka
+
+Wojska nie blokują się już pod zamkiem przeciwnika. Droga ma trzy tory:
+jednostka, która trafi na zajęte miejsce, zmienia tor albo po 0,3 s przechodzi
+obok kolegi. Zasada „szybkiego szturmu” z v7.0 pozostaje: zwykły wojownik
+zadaje bramie jeden cios i ginie, boss walczy dalej. Boss nie może już
+schować się w murach własnego zamku.
+
+Cios ma krótki zamach przed trafieniem, odrzut zależy od masy i siły ciosu,
+a polegli upadają w stronę uderzenia. Najcięższe trafienia dają krótki
+wstrząs, najwyżej raz na 1,2 s i nigdy przy włączonym ograniczeniu ruchu.
+Odświeżono chmury, dym, kurz spod stóp i wydeptaną drogę bitwy.
+
+Pauzę można zakończyć dotknięciem ekranu (wcześniej na telefonie nie było
+jak wrócić do gry). Deszcz Strzał zatrzymuje się razem z pauzą, a wyjście
+w trakcie walenia się zamku nie kasuje wygranej. Zamki wroga na poziomach
+10 i 11 średniowiecza mają nieco mniej wytrzymałości (3000 i 3200).
+
+Pomiary i lista zmian: `docs/BITWA-BEZ-KORKA-V8.26.md`.
+
 ### v8.25.0 — stała gospodarka Osiedla
 
 Handlarz zastępuje jednorazowego Dostawcę jako odpowiednik drwala.

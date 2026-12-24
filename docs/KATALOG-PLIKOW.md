@@ -81,6 +81,7 @@ castle-calamity/
 | `docs/TRYB-PELNOEKRANOWY-V6.1.4.md` | Natywny pełny ekran, tryb zainstalowanej PWA, bezpieczny viewport i instrukcja iPhone | Przy zmianie kontrolek ekranu, manifestu, orientacji albo skalowania urządzeń |
 | `docs/POPRAWKA-ZDOLNOSCI-FULLSCREEN-V6.1.5.md` | Bezpieczny mobilny dok zdolności i ciągłe odblokowanie między epokami | Przy zmianie zdolności, ich progów lub dolnego HUD-u |
 | `docs/CZYTELNE-KARTY-WSPARCIA-V6.1.7.md` | Obniżony dok i nieruchome stany limitów jednostek wsparcia | Przy zmianie HUD-u kart, limitu Drwali lub Kamieniarzy |
+| `docs/BITWA-BEZ-KORKA-V8.26.md` | Trzy tory marszu, granice pola, fizyka ciosu i upadku, pomiary korków | Przy zmianie ruchu, szyku, odrzutu albo zachowania pod bramą |
 | `docs/ARCHITEKTURA-EPOK.md` | Granica między wspólnym silnikiem a zawartością poszczególnych epok | Przed rozpoczęciem nowej epoki |
 
 ## Najprostsze bieżące zmiany
