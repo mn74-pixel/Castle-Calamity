@@ -45,19 +45,34 @@
       /* Dwa warianty powtórek zwiększają różnorodność, nie częstotliwość.
          Nadal losowany jest najwyżej jeden gag w całej bitwie, a ludzkie
          postacie korzystają dokładnie ze skali wojskowych. */
-      { id: "banner-with-own-plan", type: "runawaybanner", enabled: true, weight: 0.24, eras: ["medieval"], levels: [2,4,6,8,10,12] },
+      { id: "banner-with-own-plan", type: "runawaybanner", enabled: true, weight: 0.24, eras: ["medieval"], levels: [2,3,4,5,6,7,8,9,10,11,12] },
 
       /* Pierwszy gag Epoki II jest osobną, rzadką niespodzianką. Mechaniczna
          kaczka przechodzi przez pole bitwy, nakręcając się kluczykiem i
          puszczając parę. Nie pojawia się w zamkach ani w średniowieczu. */
       { id: "clockwork-duck", type: "clockworkduck", enabled: true, weight: 1, eras: ["early-modern"], levels: [1,2,3,4,5,6] },
-      { id: "powder-paperwork", type: "powderclerk", enabled: true, weight: 0.32, eras: ["early-modern"], levels: [1,2,3,4,5,6] }
+      { id: "powder-paperwork", type: "powderclerk", enabled: true, weight: 0.32, eras: ["early-modern"], levels: [1,2,3,4,5,6] },
+
+      /* Skecze epok III–VI (rysunek i ruch: gagi-v828.js). Każda epoka ma dwa,
+         a powtórka tej samej bitwy pokazuje ten drugi. Osiedle ma własne
+         scenki i nie korzysta z tej listy. */
+      { id: "one-man-strike", type: "strike", enabled: true, weight: 1, eras: ["industrial"], levels: [1,2,3,4] },
+      { id: "independent-top-hat", type: "runhat", enabled: true, weight: 1, eras: ["industrial"], levels: [1,2,3,4] },
+      { id: "bulb-and-moth", type: "bulbmoth", enabled: true, weight: 1, eras: ["electric"], levels: [1,2,3,4] },
+      { id: "extension-cord-car", type: "shortcable", enabled: true, weight: 1, eras: ["electric"], levels: [1,2,3,4] },
+      { id: "missed-parcel", type: "awizo", enabled: true, weight: 1, eras: ["modern"], levels: [1,2,3] },
+      { id: "vertical-satnav", type: "satnav", enabled: true, weight: 1, eras: ["modern"], levels: [1,2,3] },
+      { id: "space-dog-walk", type: "spacedog", enabled: true, weight: 1, eras: ["orbital"], levels: [1,2,3,4] },
+      { id: "cow-exchange", type: "cowufo", enabled: true, weight: 1, eras: ["orbital"], levels: [1,2,3,4] }
     ],
 
     flyingFishAd: {
       enabled: true,
       label: "REKLAMA",
       headline: "MIEJSCE DLA PARTNERA",
+      en: ["AD SPACE", "YOUR BRAND HERE"],
+      /* Druga strona proporca: ryba dorabia sobie prywatnym ogłoszeniem. */
+      back: { pl: ["DROBNE", "ODDAM PARASOL"], en: ["SMALL ADS", "FREE UMBRELLA"] },
       background: "#f4e6bf",
       border: "#7f2635",
       text: "#2a2030"
