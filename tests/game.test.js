@@ -98,7 +98,7 @@ window.__QA = {
   estateRainScene: function(ice){estateFixture(3);G.estate.weather=null;G.estate.rain=!ice;G.estate.ice=!!ice;G.estate.ai=1e6;ESTATE.buy(G,'thief',true);var u=G.estate.units[0];u.x=.5;u.lane=1;u.moving=true;window.CASTLE_ESTATE_TACTICS.tick(G,.3,castleDmg);G.estate.time=3;var before=JSON.stringify(G.estate);render();return {pure:before===JSON.stringify(G.estate),slip:u.slip>0};},
   estateAmbientScene: function(time){estateFixture(8);G.estate.ambient={start:50,enabled:true,lampSeed:0};G.estate.tactics.clock=time;G.estate.segmentFlash=0;var before=JSON.stringify(G);render();return before===JSON.stringify(G);},
   estateAmbientAudit: function(){estateFixture(8);G.estate.ambient={start:50,enabled:true,lampSeed:0};function at(t){G.estate.tactics.clock=t;return ESTATE.ambientPose(G);}var off=at(2).light===0,on=at(8).light===1,entry=at(50).approach===0,bump=at(54.1).tilt!==0,back=at(60).approach<at(56).approach,exit=!at(62).visible;return off&&on&&entry&&bump&&back&&exit;},
-  pauseTapAudit: function(){launchTestLevel('medieval',0);var veil=document.getElementById('pause');togglePause();var stopped=PAUSED&&veil.style.display==='flex';veil.dispatchEvent({type:'click'});var resumed=!PAUSED&&veil.style.display==='none';veil.dispatchEvent({type:'click'});return {stopped:stopped,resumed:resumed,stays:!PAUSED};},
+  pauseTapAudit: function(){launchTestLevel('medieval',0);var veil=document.getElementById('pause');togglePause();var stopped=PAUSED&&veil.style.display==='flex';veil.dispatchEvent({type:'click'});var resumed=!PAUSED&&veil.style.display==='none';veil.dispatchEvent({type:'click'});var tapResult={stopped:stopped,resumed:resumed,stays:!PAUSED};G=null;endTestSession();return tapResult;},
   estateSnackLabel: function(){estateFixture(8);ESTATE.updateCards(document,G,'pl',false);return document.getElementById('estate_name_food').textContent;},
   estateLightingScene: function(time){estateFixture(9);G.estate.time=time;var before=JSON.stringify(G.estate);render();render();return before===JSON.stringify(G.estate);},
   estateNewSquadScene: function(){estateFixture(9);G.estate.ai=1e6;var ids=window.CASTLE_ESTATE_TACTICS.roster(9);ids.forEach(function(id,i){G.estate.tactics.p=0;ESTATE.buy(G,id,true);var u=G.estate.units[G.estate.units.length-1];u.x=.30+i*.13;u.walk=i;u.moving=true;});render();return G.estate.units.map(function(u){return u.kind;});},
@@ -154,7 +154,7 @@ window.__QA = {
     var bought=buyEstateItem("wine"),cost=G.p.gold===175,blocked=!buyEstateItem("beer");
     ESTATE.tick(G,.8,castleDmg);var waits=G.estate.bottles.length===0;
     ESTATE.tick(G,.39,castleDmg);var released=G.estate.bottles.length===1;
-    var hp=G.e.hp;ESTATE.tick(G,1.5,castleDmg);var damage=G.e.hp===hp-150;
+    var hp=G.e.hp;ESTATE.tick(G,1.5,castleDmg);var damage=G.e.hp===hp-120;
     G.p.gold=100;ESTATE.buy(G,"runner",true);ESTATE.buy(G,"runner",true);var limit=!ESTATE.buy(G,"runner",true);var gold=G.p.gold;
     ESTATE.tick(G,15.01,castleDmg);var delivered=G.p.gold===gold+32&&G.estate.delivered===2&&G.estate.runners.length===2&&G.estate.p.bottles>=4;
     PAUSED=true;var paused=!buyEstateItem("beer");PAUSED=false;G.p.gold=0;var poor=!buyEstateItem("beer");
@@ -170,6 +170,26 @@ window.__QA = {
   estateScene: function(){estateFixture(0);G.p.gold=200;G.estate.ai=1e6;buyEstateItem("runner");ESTATE.buy(G,"runner",false);ESTATE.tick(G,7.8,castleDmg);buyEstateItem("wine");ESTATE.buy(G,"vodka",false);ESTATE.tick(G,.6,castleDmg);G.e.hp=790;render();},
   estateExpressionScene: function(kind){estateFixture(0);G.estate.ai=1e6;if(kind==="drink"){G.p.gold=200;buyEstateItem("wine");ESTATE.tick(G,.56,castleDmg);}else{G.estate.e.hitReactT=.36;G.estate.e.hitReactPower=1.35;G.estate.impacts=[{x:G.W-G.e.w*.48,y:G.GY-G.e.h*.50,t:.16,col:"#a9d5db",power:1.35}];}render();return {kind:kind,action:G.estate.p.action&&G.estate.p.action.t,hit:G.estate.e.hitReactT};},
   estateSegmentScene: function(i){estateFixture(i);G.estate.ai=1e6;G.e.hp=G.e.max*.72;if(i>=3){G.estate.p.stamina=48;G.estate.p.food=1;}if(i>=6)G.estate.p.combo=3;render();var seg=ESTATE.segments[i];return {index:i,id:seg.id,prop:seg.prop,food:!!seg.food,brawlers:seg.brawlers,stamina:G.estate.p.stamina,bottles:G.estate.p.bottles};},
+  estateStageFlow: function(){
+    function press(id){document.getElementById(id).onclick();}
+    var out={};
+    launchEstateSegment(4);showEnd(false);press('eb1');out.retry=G.estate.testSegment;out.fresh=!G.over&&G.p.hp===G.p.max&&G.e.hp===G.e.max;
+    showEnd(true);out.nextLabel=document.getElementById('eb1').textContent;press('eb1');out.next=G.estate.testSegment;
+    launchEstateSegment(11);showEnd(true);out.lastLabel=document.getElementById('eb1').textContent;
+    launchTestLevel('modern',0);out.left=!G.estate||!ESTATE.active(G);
+    launchEstateSegment(null);out.chapter=G.estate.testSegment;G=null;endTestSession();return out;
+  },
+  estateStageStart: function(i){launchEstateSegment(i);return {pMax:G.p.max,eMax:G.e.max,pHp:G.p.hp,eHp:G.e.hp,pGold:G.p.gold,eGold:G.e.gold,pB:G.estate.p.bottles,eB:G.estate.e.bottles,income:ESTATE.income(G)};},
+  estateLeave: function(){G=null;endTestSession();},
+  estateBottlesOnly: function(i){
+    var old=Math.random,s=7919*(i+3)+13;Math.random=function(){s=(s*1664525+1013904223)%4294967296;return s/4294967296;};
+    launchEstateSegment(i);G.tutorialMode=false;var t=0;
+    for(;t<300&&!G.over;t+=1/30){tick(1/30);
+      if(G.estate.p.stamina<30&&G.estate.p.food>0)ESTATE.eat(G,true);
+      ['runner','vodka','wine','beer'].forEach(function(id){if(ESTATE.status(G,id,true).ok&&(id!=='runner'||G.estate.p.bottles<2))buyEstateItem(id);});}
+    Math.random=old;var res={over:G.over,won:G.e.hp<=0,seconds:t};G=null;endTestSession();return res;
+  },
+  estateCardLabel: function(){launchEstateSegment(0);G.p.gold=0;ESTATE.updateCards(document,G,'pl',false);return Array.from(document.getElementById('cds').children).map(function(c){return document.getElementById('estate_state_'+c.id.replace('estate_','')).textContent;});},
   estateSegmentLock: function(i){estateFixture(i);G.estate.ai=1e6;var before=G.estate.segment;ESTATE.tick(G,45,castleDmg);return {before:before,after:G.estate.segment,visual:ESTATE.currentVisual()};},
   estateBattle: function(strategy,limit,rain){estateFixture(null);G.estate.weather=rain?null:window.CASTLE_ESTATE_TACTICS.weatherInit(42);G.estate.rain=rain===true;G.estate.ice=rain==='ice';var t=0;for(;t<(limit||240)&&!G.over;t+=.05){if(ESTATE.status(G,"runner",true).ok&&G.estate.p.bottles<3)buyEstateItem("runner");if(G.estate.segment>=3&&G.estate.p.stamina<52&&ESTATE.status(G,"food",true).ok)buyEstateItem("food");if(G.estate.p.stamina<30&&G.estate.p.food>0)ESTATE.eat(G,true);if(strategy==="mixed"){var own=G.estate.units.filter(function(u){return u.isP&&window.CASTLE_ESTATE_TACTICS.active(u);}),foes=G.estate.units.filter(function(u){return !u.isP&&window.CASTLE_ESTATE_TACTICS.active(u);}),deck=window.CASTLE_ESTATE_TACTICS.roster(G.estate.segment),unit=own.length===0?deck[0]:foes.some(function(u){return window.CASTLE_ESTATE_TACTICS.archetype(u.kind)==="front";})&&deck.includes("neighbor")?"neighbor":deck[1]||deck[0];if(own.length>=2&&deck.includes("musician")&&!own.some(function(u){return u.kind==="musician";}))unit="musician";else if(deck.includes("boxer")&&foes.some(function(u){return window.CASTLE_ESTATE_TACTICS.archetype(u.kind)==="ranged";}))unit="boxer";if(own.length<3&&ESTATE.status(G,unit,true).ok)buyEstateItem(unit);}var id=["vodka","wine","beer"].find(function(k){return ESTATE.status(G,k,true).ok;});if(id)buyEstateItem(id);G.T+=.05;tick(.05);}return {seconds:t,won:G.e.hp===0,over:G.over,finite:isFinite(G.p.hp)&&isFinite(G.e.hp),segment:G.estate.segment,recruited:G.stats.unitsSpawned,kills:G.stats.kills,hp:G.p.hp};},
   crestProductionAudit: function(){
@@ -970,7 +990,7 @@ check(html.includes('bottom:calc(max(6px,env(safe-area-inset-bottom)) + 28px)'),
 const balanceAudit=qa.balanceAudit();
 const allBalanceRows=balanceAudit.medieval.concat(balanceAudit.earlyModern);
 check(allBalanceRows.every(function(r){return r.treeCap<=4;}),"wszystkie poziomy zachowują najwyżej 4 drzewa, a limit 8 dotyczy kart talii, nie żywej armii");
-check(Math.max.apply(null,balanceAudit.medieval.map(function(r){return r.eH;}))===4300&&Math.max.apply(null,balanceAudit.medieval.map(function(r){return r.gm;}))===1.42,"mury i nagrody drzew kampanii są obniżone, aby późne bitwy nie puchły");
+check(Math.max.apply(null,balanceAudit.medieval.map(function(r){return r.eH;}))===3000&&Math.max.apply(null,balanceAudit.medieval.map(function(r){return r.gm;}))===1.42,"mury i nagrody drzew kampanii są obniżone, aby późne bitwy nie puchły");
 const healthAudit=qa.castleHealthAudit();
 check(healthAudit.before.text==="950 / 950"&&healthAudit.after.text==="813 / 950"&&healthAudit.after.current===Math.floor(healthAudit.actual),"liczba HP pod zamkiem zmienia się razem z rzeczywistym stanem");
 check(approx(healthAudit.after.pct,813/950,.00001),"pasek i wartość liczbowa HP korzystają z tego samego odczytu");
@@ -1397,6 +1417,19 @@ qa.viewport(1280,720,1);
 for(const segment of [2,3,5,6,8,9,10]){qa.estateSegmentScene(segment);save("estate-1280x720-"+segment+".png");}
 qa.estateExpressionScene("drink");save("estate-expression-drink.png");
 qa.estateExpressionScene("hit");save("estate-expression-hit.png");
+const stageFlow=qa.estateStageFlow();
+check(stageFlow.retry===4&&stageFlow.fresh,"Osiedle: powtórka po przegranej zostaje na tym samym etapie i zaczyna go od nowa");
+check(stageFlow.next===5&&/6\/12/.test(stageFlow.nextLabel),"Osiedle: wygrany etap prowadzi do następnego");
+check(/LISTA ETAPÓW|STAGE LIST/.test(stageFlow.lastLabel),"Osiedle: po ostatnim etapie wraca się do listy");
+check(stageFlow.left&&stageFlow.chapter===null,"Osiedle: wybrany etap nie przecieka do innych bitew ani do rozdziału");
+let previousMorale=0;
+for(let i=0;i<12;i++){const start=qa.estateStageStart(i);check(start.pMax===start.eMax&&start.pHp===start.pMax&&start.eHp===start.eMax&&start.pGold===start.eGold&&start.pB===start.eB,"Osiedle: etap "+(i+1)+" daje obu stronom ten sam start");check(start.pMax>previousMorale,"Osiedle: morale rośnie w etapie "+(i+1));previousMorale=start.pMax;}
+for(const i of [0,4,10]){const only=qa.estateBottlesOnly(i);check(only.over&&!only.won,"Osiedle: same butelki bez ekipy nie wygrywają etapu "+(i+1));}
+const shortLabels=qa.estateCardLabel();
+check(shortLabels.some(function(l){return /^BRAK\n\d+$/.test(l);})&&shortLabels.every(function(l){return l.split("\n").every(function(row){return row.length<=6;});}),"Osiedle: karta mówi krótko, ilu kredytów brakuje");
+qa.estateLeave();
+const lateMedieval=balanceAudit.medieval.filter(function(r){return r.id===11||r.id===12;});
+check(lateMedieval.every(function(r){return r.eH<r.pH;})&&deckAudit.rows.filter(function(r){return r.id===11||r.id===12;}).every(function(r){return r.enemy.indexOf("mason")<0;}),"poziomy 11 i 12: zamek wroga nie jest wieloma minutami skubania muru");
 for(let i=0;i<12;i++){const lock=qa.estateSegmentLock(i);check(lock.before===i&&lock.after===i,"Osiedle: test etapu "+i+" pozostaje w wybranej scenie");}
 check(qa.estateIsolationAudit(),"Osiedle: ukończenie i wyjście zachowują zapis oraz poprzednią epokę");
 check(qa.estatePaletteAudit(),"Osiedle: finał ma nocne niebo, a pierwszy etap paletę dzienną");

@@ -291,4 +291,7 @@ check('cart splash respects boxer guard and music sampling is independent of arm
   const g=game(5),b=spawn(g,'boxer',false,.51);g.estate.segment=8;const target=spawn(g,'bat',false,.5),cart=spawn(g,'cart',true,.4);b.wind=target.wind=100;b.lane=0;target.lane=cart.lane=1;tick(g,1.2);assert(Math.abs(b.max-b.hp-12*.7)<1e-8);
   function sample(reverse,p){const h=game(6),m=spawn(h,'musician',p,.4),v=spawn(h,'boxer',!p,.5);m.wind=v.wind=100;v.cd=2;if(reverse)h.estate.units.reverse();tick(h,.4);return [v.cd,v.disrupted];}assert.deepEqual(sample(false,true),sample(true,true));assert.deepEqual(sample(false,true),sample(false,false));
 });
+check('two pickpockets meeting face to face resolve the duel instead of staring forever',()=>{
+  for(const lane of [0,1]){const g=game(3),a=spawn(g,'thief',true,.45),b=spawn(g,'thief',false,.55);a.lane=b.lane=lane;tick(g,30,1/30);assert(a.hp<a.max||b.hp<b.max||a.retreat||b.retreat,'nobody landed a hit');}
+});
 console.log('ESTATE TACTICS COMPLETE: '+checks+' checks');
