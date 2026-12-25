@@ -36,6 +36,11 @@ canvas#cv{display:block;position:absolute;top:0;left:0;width:100%;height:100%;to
 #cds::-webkit-scrollbar{display:none;}
 /* Rezerwujemy lewy skraj na panel osiedla; karty przewijają się w środku. */
 #appViewport.estateMode #cds{max-width:calc(100% - 310px);}
+#appViewport.estateMode .cd{min-width:60px;}
+#appViewport.estateMode .cdk{top:0;right:0;z-index:3;}
+/* Dwa krótkie wiersze zamiast obciętego „KREDYTY”: czego i ile brakuje. */
+#appViewport.estateMode .cdState{font-size:10px;line-height:1.2;letter-spacing:0;text-align:center;white-space:pre-line;}
+@media (max-height:500px){#appViewport.estateMode .cd{min-width:52px;}}
 
 .cd{display:flex;flex-direction:column;align-items:center;position:relative;cursor:pointer;flex-shrink:0;transform:none;transition:none;contain:layout paint;}
 .cd:active{transform:none;}
@@ -395,15 +400,15 @@ button.cd{padding:0;border:0;background:transparent;font:inherit;color:inherit;}
 var SWORD_SFX_1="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";
 var SWORD_SFX_2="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";
 </script>
-<script src="content/gags.js?v=8.26.0"></script>
-<script src="content/i18n.js?v=8.26.0"></script>
-<script src="content/eras.js?v=8.26.0"></script>
-<script src="content/future-eras-v73.js?v=8.26.0"></script>
-<script src="content/era-art-v73.js?v=8.26.0"></script>
-<script src="content/next-eras-v74.js?v=8.26.0"></script>
-<script src="content/estate-tactics.js?v=8.26.0"></script>
-<script src="content/face-rig.js?v=8.26.0"></script>
-<script src="content/osiedle-v75.js?v=8.26.0"></script>
+<script src="content/gags.js?v=8.27.0"></script>
+<script src="content/i18n.js?v=8.27.0"></script>
+<script src="content/eras.js?v=8.27.0"></script>
+<script src="content/future-eras-v73.js?v=8.27.0"></script>
+<script src="content/era-art-v73.js?v=8.27.0"></script>
+<script src="content/next-eras-v74.js?v=8.27.0"></script>
+<script src="content/estate-tactics.js?v=8.27.0"></script>
+<script src="content/face-rig.js?v=8.27.0"></script>
+<script src="content/osiedle-v75.js?v=8.27.0"></script>
 <script>
 (function(){
 "use strict";
@@ -751,7 +756,7 @@ var UD = {
   /* Bossowie nie trafiają do kart gracza ani zwykłej kolejki AI. Pojawiają się
      tylko raz, sterowani przez osobny reżyser starcia. */
   moonlord: {n:"Władca Krwawej Łuny",c:0,h:1200,a:31,ac:24,s:30,r:44,worker:false,cannon:false,spl:0,R:150,G:30,B:52,tier:5,boss:true,bossKind:"moon",bounty:150},
-  demonking:{n:"Król Demonów",c:0,h:1700,a:34,ac:28,s:25,r:185,worker:false,cannon:false,spl:18,R:112,G:35,B:125,tier:5,boss:true,bossKind:"demon",bounty:250}
+  demonking:{n:"Król Demonów",c:0,h:1500,a:34,ac:24,s:25,r:185,worker:false,cannon:false,spl:18,R:112,G:35,B:125,tier:5,boss:true,bossKind:"demon",bounty:250}
 };
 /* Pełny katalog jednostek. W pojedynczej bitwie pojawia się tylko inteligentnie
    dobrana talia poziomu — maksymalnie osiem kart łącznie z zapleczem. */
@@ -778,7 +783,7 @@ function activeCombatCount(isP){
   return n;
 }
 function passiveGoldRate(isP){
-  var lv=G&&G.lv||{};
+  var lv=G&&G.lv||{};if(G&&ESTATE.active(G))return ESTATE.income(G);
   return Math.max(0,Number(isP?lv.passiveP:lv.passiveE)||(isP?1.25:1.42));
 }
 function treeRespawnSeconds(){
@@ -803,8 +808,10 @@ var MEDIEVAL_LEVELS = [
   {id:8, n:"Lodowa Ciasnina",    pH:2200,eH:2200,gm:1.28,passiveP:1.22,passiveE:1.42,ad:3600,sc:7,treeCount:4,treeCap:4,treeRespawn:25,unitCap:8,profile:"siege",    ai:["drwal","mason","golem","berserk","crossbow","knight"], ul:["drwal","spearman","mason","crossbow","monk","berserk","wizard","templar"],recommended:["spearman","crossbow","wizard","templar"]},
   {id:9, n:"Wulkan Mor'Drakar",  pH:2450,eH:2450,gm:1.32,passiveP:1.24,passiveE:1.46,ad:3200,sc:8,treeCount:4,treeCap:4,treeRespawn:24,unitCap:8,profile:"siege",    ai:["drwal","mason","cannon","wizard","golem","templar"], ul:["drwal","warrior","mason","crossbow","berserk","knight","wizard","cannon"],recommended:["berserk","knight","wizard","cannon"]},
   {id:10,n:"WŁADCA KRWAWEJ ŁUNY",pH:2800,eH:3000,gm:1.36,passiveP:1.26,passiveE:1.50,ad:3100,sc:9,treeCount:4,treeCap:4,treeRespawn:24,unitCap:8,profile:"aggressive",ai:["drwal","mason","knight","wizard","templar","cannon","golem"], ul:["drwal","warrior","mason","crossbow","monk","wizard","templar","golem"],recommended:["crossbow","monk","wizard","golem"],boss:true,bossKey:"moonlord"},
-  {id:11,n:"Lodowa Otchłań",     pH:3000,eH:3200,gm:1.38,passiveP:1.28,passiveE:1.54,ad:2900,sc:7,treeCount:4,treeCap:4,treeRespawn:24,unitCap:8,profile:"defensive",ai:["drwal","mason","templar","golem","cannon","wizard","crossbow"], ul:["drwal","mason","crossbow","monk","berserk","knight","wizard","golem"],recommended:["berserk","knight","wizard","golem"]},
-  {id:12,n:"KRÓL DEMONÓW",       pH:3400,eH:4300,gm:1.42,passiveP:1.30,passiveE:1.58,ad:2800,sc:9,treeCount:4,treeCap:4,treeRespawn:24,unitCap:8,profile:"chaotic",  ai:["drwal","mason","templar","wizard","cannon","golem","crossbow","berserk"], ul:["drwal","mason","spearman","monk","crossbow","wizard","templar","golem"],recommended:["spearman","monk","wizard","golem"],briefing:"briefing.demonBody",boss:true,bossKey:"demonking"}
+  /* 11 i 12: wróg nie odbudowuje murów, więc bitwa rozstrzyga się na polu,
+     a nie w wielominutowym skubaniu zamku. Trudność niesie armia i boss. */
+  {id:11,n:"Lodowa Otchłań",     pH:3000,eH:2100,gm:1.38,passiveP:1.28,passiveE:1.48,ad:3150,sc:7,treeCount:4,treeCap:4,treeRespawn:24,unitCap:8,profile:"defensive",ai:["drwal","templar","golem","cannon","wizard","crossbow"], ul:["drwal","mason","crossbow","monk","berserk","knight","wizard","golem"],recommended:["berserk","knight","wizard","golem"]},
+  {id:12,n:"KRÓL DEMONÓW",       pH:3400,eH:2600,gm:1.42,passiveP:1.30,passiveE:1.52,ad:3050,sc:9,treeCount:4,treeCap:4,treeRespawn:24,unitCap:8,profile:"chaotic",  ai:["drwal","templar","wizard","cannon","golem","crossbow","berserk"], ul:["drwal","mason","spearman","monk","crossbow","wizard","templar","golem"],recommended:["spearman","monk","wizard","golem"],briefing:"briefing.demonBody",boss:true,bossKey:"demonking"}
 ];
 
 /* Epoka II: cztery bitwy wprowadzają role, dwie kolejne sprawdzają ich
@@ -1459,7 +1466,7 @@ function load(idx){
     boss:initBossEncounter(lv),bossBlinkFx:null,performanceMode:PERF.low?(PERF.adaptive?"adaptive":"device"):"full"
   };
   ESTATE.init(G);
-  if(PENDING_ESTATE_TEST_SEGMENT!==null&&ESTATE.active(G))applyEstateTestSegment();
+  if(ESTATE_TEST_STAGE!==null&&ESTATE.active(G))applyEstateTestSegment();
   PAUSED=false;
   abilityCooldowns={};
   document.getElementById("pause").style.display="none";
@@ -10383,7 +10390,7 @@ function finishBattle(){
 function showEnd(won){
   stopTutorial(TUTORIAL.active);
   var currentLI=LI;
-  var isEstateBattle=ESTATE.active(G);
+  var isEstateBattle=ESTATE.active(G),estateStage=isEstateBattle?G.estate.testSegment:null;
   var hasNext=!isEstateBattle&&(currentLI+1)<LV.length;
   var hasNextEra=false;
   var nx=hasNext?LV[currentLI+1]:null;
@@ -10413,7 +10420,7 @@ function showEnd(won){
   var timeStr=mm+":"+(ss<10?"0":"")+ss;
   var statsHTML="";
   statsHTML+="<div class='row'><span class='label'>"+tr("stats.time")+"</span><span class='val'>"+timeStr+"</span></div>";
-  statsHTML+="<div class='row'><span class='label'>"+tr("stats.progress")+"</span><span class='val' style='color:#88ccff'>"+tr("stats.level")+" "+LV[currentLI].id+" / "+LV.length+"</span></div>";
+  statsHTML+="<div class='row'><span class='label'>"+tr("stats.progress")+"</span><span class='val' style='color:#88ccff'>"+(estateStage!==null?(LANG==="en"?"Stage ":"Etap ")+(estateStage+1)+" / "+ESTATE.segments.length:isEstateBattle?(LANG==="en"?"Stage ":"Etap ")+(G.estate.segment+1)+" / "+ESTATE.segments.length:tr("stats.level")+" "+LV[currentLI].id+" / "+LV.length)+"</span></div>";
   statsHTML+="<div class='row'><span class='label'>"+(isEstateBattle?(LANG==="en"?"Rivals sent home":"Rywale wrócili do domu"):tr("stats.kills"))+"</span><span class='val'>"+G.stats.kills+"</span></div>";
   statsHTML+="<div class='row'><span class='label'>"+(isEstateBattle?(LANG==="en"?"Our squad withdrew":"Nasi wycofani"):tr("stats.losses"))+"</span><span class='val'>"+G.stats.losses+"</span></div>";
   statsHTML+="<div class='row'><span class='label'>"+tr("stats.gold")+"</span><span class='val'>"+Math.floor(G.stats.goldEarned)+"</span></div>";
@@ -10450,6 +10457,11 @@ function showEnd(won){
   })(won,hasNext,hasNextEra,currentLI);
   document.getElementById("eb2").textContent=tr("ui.retry");
   document.getElementById("eb3").textContent=tr("ui.menu");
+  if(estateStage!==null&&won){
+    var nextStage=estateStage+1<ESTATE.segments.length?estateStage+1:null;
+    b1.textContent=nextStage===null?(LANG==="en"?"STAGE LIST":"LISTA ETAPÓW"):(LANG==="en"?"NEXT STAGE ":"NASTĘPNY ETAP ")+(nextStage+1)+"/"+ESTATE.segments.length;
+    b1.onclick=function(){document.getElementById("end").style.display="none";if(nextStage!==null)launchEstateSegment(nextStage);else{document.getElementById("eb3").onclick();openTestPicker();}};
+  }
   document.getElementById("eb2").onclick=(function(currentLINow){
     return function(){
       document.getElementById("end").style.display="none";
@@ -10477,7 +10489,7 @@ function beginIsolatedSession(){
 }
 function endTestSession(){
   if(!TEST_SESSION)return;
-  var saved=TEST_SESSION;TEST_SESSION=null;
+  var saved=TEST_SESSION;TEST_SESSION=null;ESTATE_TEST_STAGE=null;
   CAMPAIGN_STATE=JSON.parse(saved.campaign);BATTLE_INTEL=JSON.parse(saved.intel);
   ERA_UNLOCKED=JSON.parse(saved.unlocked);ACTIVE_ERA_ID=saved.era;
   ACTIVE_ERA_PACK=ERA_REGISTRY.packs[ACTIVE_ERA_ID];LV=ERA_LEVELS[ACTIVE_ERA_ID];
@@ -10486,7 +10498,7 @@ function endTestSession(){
 }
 function launchTestLevel(eraId,index){
   if(!ERA_LEVELS[eraId]||!ERA_LEVELS[eraId][index])return;
-  beginIsolatedSession();
+  beginIsolatedSession();ESTATE_TEST_STAGE=null;
   stopTutorial(false);if(RAF){cancelAnimationFrame(RAF);RAF=null;}G=null;PAUSED=false;
   ["testPicker","pause","end","upg","briefing"].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display="none";});
   ACTIVE_ERA_ID=eraId;ACTIVE_ERA_PACK=ERA_REGISTRY.packs[eraId];LV=ERA_LEVELS[eraId];
@@ -10494,22 +10506,22 @@ function launchTestLevel(eraId,index){
   startLevelFlow(index,{skipBriefing:true});stopTutorial(false);
   testShortcut.style.borderColor="#ffcc44";
 }
-var PENDING_ESTATE_TEST_SEGMENT=null;
+/* The chosen stage stays selected until another battle is launched, so a retry
+   (load + startLoop) replays the same stage instead of the 12-scene chapter. */
+var ESTATE_TEST_STAGE=null;
 function applyEstateTestSegment(){
-  if(PENDING_ESTATE_TEST_SEGMENT===null||!G||!ESTATE.active(G))return false;
-  var idx=PENDING_ESTATE_TEST_SEGMENT;PENDING_ESTATE_TEST_SEGMENT=null;
-  ESTATE.setSegment(G,idx,true);buildCards();buildAbilityBar();render();return true;
+  if(ESTATE_TEST_STAGE===null||!G||!ESTATE.active(G))return false;
+  ESTATE.setSegment(G,ESTATE_TEST_STAGE,true);buildCards();buildAbilityBar();render();return true;
 }
 function launchEstateSegment(index){
   if(!ESTATE||!ESTATE.level)return;
   beginIsolatedSession();
-  PENDING_ESTATE_TEST_SEGMENT=index===null?null:index;
+  ESTATE_TEST_STAGE=index===null||index===undefined?null:index;
   stopTutorial(false);if(RAF){cancelAnimationFrame(RAF);RAF=null;}G=null;PAUSED=false;
   ["testPicker","pause","end","upg","briefing"].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display="none";});
   ACTIVE_ERA_ID="modern";ACTIVE_ERA_PACK=ERA_REGISTRY.packs.modern;bindCampaignEra("modern");
   LV=[ESTATE.level];
   startLevelFlow(0,{skipBriefing:true});stopTutorial(false);
-  applyEstateTestSegment();
   testShortcut.style.borderColor="#ffcc44";
 }
 function openTestPicker(){
@@ -12618,7 +12630,7 @@ syncAudioUI();
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function(){
-    navigator.serviceWorker.register("./sw.js?v=8.26.0").then(function(reg){
+    navigator.serviceWorker.register("./sw.js?v=8.27.0").then(function(reg){
       if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});
       reg.update().catch(function(){});
     }).catch(function(){});

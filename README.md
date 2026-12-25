@@ -1,5 +1,19 @@
 # Castle Calamity
 
+### v8.27.0 — uczciwe Osiedle i krótszy finał średniowiecza
+
+Etapy Osiedla uruchamiane z listy testów mają teraz jedną jawną tabelę
+trudności (`STAGE_TUNING` w `content/osiedle-v75.js`): morale, dochód, odstęp
+rekrutacji rywala i liczbę jego handlarzy. Morale i dochód są takie same po obu
+stronach. „Powtórz” zostaje na wybranym etapie, a po wygranej przycisk prowadzi
+do następnego. Butelki są słabsze i trzeba łączyć je z ekipą. Dwaj Kieszonkowcy
+nie stoją już naprzeciw siebie bez końca. Karty piszą krótko, ile kredytów brakuje.
+
+Na poziomach 11 i 12 średniowiecza wróg nie odbudowuje już murów, a jego
+zamek ma 2100 i 2600 HP. Król Demonów ma 1500 HP i pancerz 24.
+
+Pomiary i lista zmian: `docs/OSIEDLE-I-FINAL-V8.27.md`.
+
 ### v8.26.0 — bitwa bez korka
 
 Wojska nie blokują się już pod zamkiem przeciwnika. Droga ma trzy tory:

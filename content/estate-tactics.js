@@ -87,7 +87,7 @@
   }
   function raidCapacity(id,stage){return Math.round(def(id).cost*1.5*(stage===11?1.35:1));}
   function raidRunner(id){return id==='bike'||id==='skater';}
-  function entryDamage(id){return Math.ceil(def(id).cost*.75);}
+  function entryDamage(id){return def(id).cost;}
   function enterBlock(u){u.inside=true;u.entryT=0;u.entryHits=0;u.wind=0;u.follow=0;u.hurt=0;u.slip=0;u.moving=false;u.inspired=false;u.disrupted=false;}
   function insideBlock(g,u,dt,hit,stopped){
     if(stopped)return;
@@ -201,7 +201,9 @@
       u.blocked=blocker?(u.blocked||0)+dt:0;
       if(blocker&&u.blocked>=.45&&!u.laneCooldown){var free=LANES.find(function(l){return Math.abs(l-laneOf(u))===1&&!live.some(function(v){return v!==u&&active(v)&&laneOf(v)===l&&Math.abs(v.x-u.x)<spacing(u,v)*1.4;});});if(free!==undefined){u.lane=free;u.blocked=0;u.laneCooldown=1.2;return;}}
       if(blocker)nx=u.x+dir*Math.max(0,Math.min(advance,(blocker.x-u.x)*dir-spacing(u,blocker)));
-      if(target&&laneOf(target)===laneOf(u)&&(target.x-u.x)*dir>=0)nx=dir>0?Math.min(nx,target.x-.032):Math.max(nx,target.x+.032);
+      // Stop strictly inside the reach. Halting exactly at it (pickpocket: .032)
+      // left two rivals staring at each other forever because of rounding.
+      var stand=Math.min(.032,range*.9);if(target&&laneOf(target)===laneOf(u)&&(target.x-u.x)*dir>=0)nx=dir>0?Math.min(nx,target.x-stand):Math.max(nx,target.x+stand);
       u.moving=Math.abs(nx-u.x)>.00001;if(u.moving)advanceWalk(u,nx-u.x);u.x=nx;
       if((u.isP&&u.x>=.81)||(!u.isP&&u.x<=.19)){if(raidRunner(u.kind))beginRaid(g,u);else enterBlock(u);}
     });
