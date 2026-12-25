@@ -84,7 +84,6 @@
     var key=era+':'+c.isP+':'+level,sprite=cache.get(key);
     if(!sprite){sprite=document.createElement('canvas');sprite.width=624;sprite.height=900;var sc=sprite.getContext('2d');sc.scale(3,3);sc.translate(4,296);paint(sc,era,c.isP,level);cache.set(key,sprite);if(cache.size>4)cache.delete(cache.keys().next().value);}
     ctx.save();
-    if(c.collapseT){ctx.globalAlpha=Math.max(0,1-c.collapseT);ctx.translate(0,c.collapseT*c.h*.25);}
     var sx=c.w/200,sy=c.h/260;
     ctx.drawImage(sprite,c.x-4*sx,ground-296*sy,208*sx,300*sy);
     ctx.translate(c.x,ground);ctx.scale(sx,sy);

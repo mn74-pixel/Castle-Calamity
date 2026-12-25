@@ -19,6 +19,8 @@ castle-calamity/
 ├── content/
 │   ├── eras.js
 │   ├── gags.js
+│   ├── gagi-v828.js
+│   ├── doradca-v828.js
 │   └── i18n.js
 └── docs/
     ├── ARCHITEKTURA-EPOK.md
@@ -82,6 +84,9 @@ castle-calamity/
 | `docs/POPRAWKA-ZDOLNOSCI-FULLSCREEN-V6.1.5.md` | Bezpieczny mobilny dok zdolności i ciągłe odblokowanie między epokami | Przy zmianie zdolności, ich progów lub dolnego HUD-u |
 | `docs/CZYTELNE-KARTY-WSPARCIA-V6.1.7.md` | Obniżony dok i nieruchome stany limitów jednostek wsparcia | Przy zmianie HUD-u kart, limitu Drwali lub Kamieniarzy |
 | `docs/BITWA-BEZ-KORKA-V8.26.md` | Trzy tory marszu, granice pola, fizyka ciosu i upadku, pomiary korków | Przy zmianie ruchu, szyku, odrzutu albo zachowania pod bramą |
+| `content/gagi-v828.js` | Scenki epok III–VI, puenty starszych gagów, pokaz po bitwie i epilogi | Przy nowym gagu lub zmianie tempa żartu |
+| `content/doradca-v828.js` | Teksty i reguły radcy Gafy oraz pierwsze zdania planszy wyniku, PL i EN | Przy dopisywaniu żartów i rad |
+| `docs/GAGI-I-FINAL-BITWY-V8.28.md` | Zasady gagów, finału bitwy i radcy, lista testów | Przy zmianie humoru lub końca bitwy |
 | `docs/OSIEDLE-I-FINAL-V8.27.md` | Trudność 12 etapów Osiedla oraz poziomów 11 i 12, przyczyny i pomiary | Przy zmianie balansu Osiedla lub końca średniowiecza |
 | `docs/ARCHITEKTURA-EPOK.md` | Granica między wspólnym silnikiem a zawartością poszczególnych epok | Przed rozpoczęciem nowej epoki |
 

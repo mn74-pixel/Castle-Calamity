@@ -1,5 +1,16 @@
 # Changelog
 
+## 8.28.0 — gagi w każdej epoce i bitwa z puentą
+
+- osiem nowych scenek w epokach III–VI (po dwie na epokę): jednoosobowy strajk, uciekający cylinder, żarówka i ćma, samochód na za krótkim kablu, awizo, nawigacja z poleceniem „w górę”, spacer psa w kosmosie, krowa z reklamacją,
+- starsze gagi dostały drugą część żartu, a powtórka tej samej bitwy pokazuje inny gag,
+- koniec bitwy: mury zapadają się do końca przed planszą wyniku, zwycięzcy podskakują, przegrani uciekają do domu; czasem na gruzach zostaje król z drzwiami, białą flagą albo wanną; dotknięcie skraca pokaz,
+- zamki epok II–VI zapadają się w gruz zamiast blaknąć, a po zamku średniowiecznym nie zostają w powietrzu pęknięcia i ogień,
+- plansza wyniku: radca Gafa z radą liczoną z przebiegu bitwy (na przykład jaka karta bije najczęstszego wroga) oraz zmienne pierwsze zdanie,
+- poprawki: przycisk po ukończeniu epoki prowadzi z nazwy do właściwej epoki, a nie zawsze do II; pauza i zminimalizowana karta nie zawyżają czasu bitwy,
+- na telefonie przyciski „Następny poziom” i „Menu” są zawsze widoczne na planszy wyniku; po porażce znika drugi, identyczny przycisk powtórki; napis AMUNICJA nie wisi już nad gruzami,
+- gagi, pokaz i radca nie zmieniają obrażeń, złota ani wyniku; balans jak w 8.27.
+
 ## 8.27.0 — uczciwe Osiedle i krótszy finał średniowiecza
 
 - Osiedle: „Powtórz” zaczyna od nowa ten sam etap; wygrana prowadzi do następnego, a po dwunastym do listy etapów,
