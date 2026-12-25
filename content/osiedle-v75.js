@@ -6,9 +6,9 @@
   var TACTICS=root.CASTLE_ESTATE_TACTICS;
   var level=Object.assign({},root.CASTLE_FUTURE.levels.modern[3],{id:'estate',n:'Osiedle Wielkiej Awantury',special:'estate',ul:['drwal'],ai:[],recommended:[],pH:2200,eH:2200,passiveP:.5,passiveE:.5,treeCount:0,treeCap:0});
   var choices=[
-    {id:'beer',pl:'Piwo',en:'Beer',cost:12,damage:65,cd:3.8,stamina:18,col:'#957029'},
-    {id:'wine',pl:'Wino',en:'Wine',cost:25,damage:150,cd:5.2,stamina:28,col:'#5b793e'},
-    {id:'vodka',pl:'Wódka',en:'Vodka',cost:40,damage:255,cd:6.6,stamina:38,col:'#a9d5db'},
+    {id:'beer',pl:'Piwo',en:'Beer',cost:12,damage:55,cd:3.8,stamina:18,col:'#957029'},
+    {id:'wine',pl:'Wino',en:'Wine',cost:25,damage:120,cd:5.2,stamina:28,col:'#5b793e'},
+    {id:'vodka',pl:'Wódka',en:'Vodka',cost:40,damage:195,cd:6.6,stamina:38,col:'#a9d5db'},
     {id:'food',pl:'Zagrycha',en:'Snack',cost:10,col:'#d78d46'},
     {id:'runner',pl:'Handlarz',en:'Trader',cost:24,col:'#d3b16d'}
   ];
@@ -34,6 +34,17 @@
     {id:'closed',pl:'11/12 Monopolowy zamknięty',en:'11/12 Off-licence Closed',hintPl:'Zostaje tylko Nocny Express',hintEn:'Only Night Express remains',runner:9.7,ai:2.35,cd:.88,brawlers:3,prop:'closed',landmark:'zamkniety-sklep',arena:'closed_arcade',scene:3,food:true,foodType:3,accent:'#855a58',supply:3,nightRunner:true},
     {id:'finale',pl:'12/12 Finał Wielkiej Płyty',en:'12/12 Concrete Finale',hintPl:'Pełna logistyka, pełny chaos',hintEn:'Full logistics, full chaos',runner:9.2,ai:2.22,cd:.84,brawlers:3,prop:'finale',landmark:'nocny-express',arena:'night_express',scene:3,food:true,foodType:3,accent:'#c39b64',supply:3,nightRunner:true,finale:true}
   ];
+  // Standalone stage (launched from the test list). One open table: morale of
+  // both residents, the same extra income for both sides, seconds between rival
+  // recruits and how many traders the rival may hire. No hidden multipliers.
+  var STAGE_TUNING=[
+    {morale:1300,income:1.3,gap:9,traders:1},{morale:1450,income:1.3,gap:8.5,traders:1},{morale:1600,income:1.4,gap:8,traders:1},
+    {morale:1800,income:1.4,gap:7.5,traders:1},{morale:1950,income:1.5,gap:7,traders:1},{morale:2100,income:1.5,gap:6.8,traders:1},
+    {morale:2250,income:1.6,gap:6.3,traders:1},{morale:2400,income:1.6,gap:6,traders:1},{morale:2500,income:1.7,gap:5.6,traders:2},
+    {morale:2600,income:1.7,gap:7.6,traders:2},{morale:2700,income:1.8,gap:5,traders:2},{morale:2900,income:1.8,gap:4.6,traders:2}
+  ];
+  function tuning(g){return g.estate&&g.estate.testSegment!==null?STAGE_TUNING[g.estate.testSegment]:null;}
+  function income(g){var t=tuning(g);return t?t.income:level.passiveP;}
   var visualSegment=0;
   var estatePalettes=[
     {s1:'#24536e',s2:'#b29b70',g1:'#667849',g2:'#294737',sun:'#ffcd69',sr:18},
@@ -68,7 +79,7 @@
   function economy(g,p){var workers=g.estate.runners.filter(function(r){return r.isP===p&&r.kind==='supply';}),next=workers.slice().sort(function(a,b){return deliveryETA(a)-deliveryETA(b);})[0];return {workers:workers.length,capacity:2,eta:next?deliveryETA(next):null,payout:next?next.cargoCredits:0};}
   function segmentOf(g){return segments[Math.max(0,Math.min(segments.length-1,g.estate.segment||0))];}
   function setSegment(g,index,forTest){if(!active(g)||!g.estate)return false;index=Math.max(0,Math.min(segments.length-1,Number(index)||0));g.estate.segment=index;g.estate.testSegment=forTest?index:null;g.estate.time=index*SEGMENT_SECONDS+.05;visualSegment=index;g.lv.sc=segments[index].scene;g.estate.segmentFlash=2.2;g.estate.brawlT=.05;g.estate.brawlers=[];ensureBrawlers(g);
-    if(forTest){g.estate.pendingSegment=null;TACTICS.init(g);[true,false].forEach(function(p){var st=side(g,p),c=p?g.p:g.e;st.stamina=100;st.bottles=5;st.food=segments[index].food?2:0;st.cd=0;st.restT=0;st.mealT=0;st.regenBonus=0;st.costMul=1;st.notice='';st.noticeT=0;st.combo=0;st.comboT=0;st.action=null;c.gold=240;});g.estate.runners=[makeRunner(g,true,'supply',segments[index].runner),makeRunner(g,false,'supply',segments[index].runner)];g.estate.bottles=[];}return true;}
+    if(forTest){g.estate.pendingSegment=null;TACTICS.init(g);[true,false].forEach(function(p){var st=side(g,p),c=p?g.p:g.e;c.max=c.hp=STAGE_TUNING[index].morale;st.stamina=100;st.bottles=3;st.food=segments[index].food?1:0;st.cd=0;st.restT=0;st.mealT=0;st.regenBonus=0;st.costMul=1;st.notice='';st.noticeT=0;st.combo=0;st.comboT=0;st.action=null;c.gold=180;});g.estate.runners=[makeRunner(g,true,'supply',segments[index].runner),makeRunner(g,false,'supply',segments[index].runner)];g.estate.bottles=[];}return true;}
   function syncSegment(g){var e=g.estate,next=e.testSegment!==null?e.testSegment:Math.min(segments.length-1,Math.floor(e.time/SEGMENT_SECONDS));e.pendingSegment=next!==e.segment?next:null;
     // Finish a doorway crossing before replacing its building. New arrivals
     // wait outside; this bounds the delay and prevents endless transition locks.
@@ -182,8 +193,8 @@
     e.glass=e.glass.filter(function(s){s.t+=dt;return s.t<.65;});e.impacts=(e.impacts||[]).filter(function(v){v.t+=dt;return v.t<.55;});
     TACTICS.tick(g,dt,hit,reward,impact);
     e.ai-=dt;if(!g.over&&e.ai<=0){e.ai=seg.ai;var es=side(g,false),drink=chooseDrink(g,false),unit=TACTICS.choose(g);
-      if(count(g,false)<1&&(es.bottles<2||g.e.gold<22))buy(g,'runner',false);
-      if(unit&&buy(g,unit,false))e.tactics.ai=7;
+      var plan=tuning(g);if(count(g,false)<(plan?plan.traders:1)&&(plan||es.bottles<2||g.e.gold<22))buy(g,'runner',false);
+      if(unit&&buy(g,unit,false))e.tactics.ai=plan?plan.gap:7;
       if(seg.food&&es.stamina<50&&es.food<1)buy(g,'food',false);
       if(es.stamina<30&&es.food>0)eat(g,false);
       if(drink)buy(g,drink,false);else if(es.bottles<1)buy(g,'runner',false);
@@ -856,9 +867,9 @@
     var name=doc.createElement('div');name.className='estateName';name.id='estate_name_'+item.id;name.textContent=title;card.appendChild(name);var cost=doc.createElement('div');cost.className='cdc';cost.id='estate_cost_'+item.id;cost.textContent=item.cost;card.appendChild(cost);bindTap(card,function(){onBuy(item.id);});row.appendChild(card);
   });updateCards(doc,g,lang,!!paused);}
   function updateCards(doc,g,lang,paused){var row=doc.getElementById('cds'),deck=availableChoices(g);if(row._estateBuy&&row._estateDeck!==deck.map(function(c){return c.id;}).join(',')){buildCards(doc,g,lang,row._estateBuy,paused);return;}deck.forEach(function(item){var el=doc.getElementById('estate_'+item.id);if(!el)return;var s=status(g,item.id,true),off=paused||!s.ok;if(el.disabled!==off)el.disabled=off;if(el.getAttribute('aria-disabled')!==String(off)){el.setAttribute('aria-disabled',String(off));el.classList.toggle('unitUnavailable',off);}
-    var label=s.reason==='recruit'?Math.ceil(g.estate.tactics.p)+' s':s.reason==='limit'?'2/2':s.reason==='wait'?Math.ceil(side(g,true).cd)+' s':s.reason==='gold'?(lang==='en'?'CREDITS':'KREDYTY'):s.reason==='bottles'?'🍾 0':s.reason==='hungry'?'🍴':s.reason==='full'?'2/2':s.reason==='rest'?(lang==='en'?'REST':'PRZERWA'):'';
-    if(s.reason==='foodPending')label=lang==='en'?'ON THE WAY':'W DRODZE';
-    var badge=doc.getElementById('estate_state_'+item.id);if(badge){badge.textContent=label;badge.style.display=off?'flex':'none';}
+    var label=s.reason==='recruit'?Math.ceil(g.estate.tactics.p)+' s':s.reason==='limit'?'2/2':s.reason==='wait'?Math.ceil(side(g,true).cd)+' s':s.reason==='gold'?(lang==='en'?'SHORT\n':'BRAK\n')+Math.max(1,Math.ceil(item.cost-g.p.gold)):s.reason==='bottles'?'🍾 0':s.reason==='hungry'?(segmentOf(g).food?(lang==='en'?'EAT\nFIRST':'ZJEDZ\nCOŚ'):(lang==='en'?'TIRED':'BRAK\nSIŁ')):s.reason==='full'?'2/2':s.reason==='rest'?(lang==='en'?'REST':'PAUZA'):'';
+    if(s.reason==='foodPending')label=lang==='en'?'ON THE\nWAY':'W\nDRODZE';
+    var badge=doc.getElementById('estate_state_'+item.id);if(badge){if(badge.textContent!==label)badge.textContent=label;badge.style.display=off?'flex':'none';}
     if(item.id==='runner'){var workerCost=doc.getElementById('estate_cost_runner');if(workerCost)workerCost.textContent=count(g,true)>=2?'2/2':item.cost;}
     if(item.id==='food'){var cv=doc.getElementById('estate_icon_food'),cc=doc.getElementById('estate_cost_food'),nn=doc.getElementById('estate_name_food'),st=side(g,true);if(cv){var cx=cv.getContext('2d');cx.clearRect(0,0,56,56);foodIcon(cx,28,29,1.5,segmentOf(g).foodType||0);}if(cc)cc.textContent=st.food>0?(lang==='en'?'EAT':'ZJEDZ'):item.cost;if(nn)nn.textContent=lang==='en'?'Snack':'Zagrycha';}
   });}
@@ -866,5 +877,5 @@
   root.CASTLE_ERA_ART.drawBase=function(ctx,c,ground,era,l,t){if(era==='modern'&&l==='estate'){arenaBase(ctx,c,ground);return;}return oldBase(ctx,c,ground,era,l,t);};
   var oldBackdrop=root.CASTLE_ERA_ART.backdrop;
   root.CASTLE_ERA_ART.backdrop=function(ctx,w,gy,era,l){if(era!=='modern'||l!=='estate')return oldBackdrop(ctx,w,gy,era,l);drawArenaBackdrop(ctx,w,gy,segments[visualSegment]||segments[0]);};
-  root.CASTLE_ESTATE={economy:economy,neighbourhoodPose:neighbourhoodPose,finishRunner:finishRunner,ambientKind:ambientKind,streetGagPose:streetGagPose,landmarkDetails:landmarkDetails,pigeonPose:pigeonPose,periodMaterials:periodMaterials,ambientPose:ambientPose,facadeCondition:facadeCondition,facadeWear:facadeWear,residentFatigue:residentFatigue,backgroundRoom:backgroundRoom,roomLight:roomLight,availableChoices:availableChoices,serviceDoor:serviceDoor,runnerTarget:runnerTarget,doorOpen:doorOpen,advanceRunner:advanceRunner,surrenderPose:surrenderPose,finishTick:function(g,dt){g.estate.p.action=g.estate.e.action=null;g.estate.bottles=[];g.estate.glass=[];g.estate.impacts=[];TACTICS.finish(g,dt);},scenePalette:scenePalette,drawScenery:function(ctx,g){drawArenaScene(ctx,g,segmentOf(g));},baseLayout:baseLayout,anchor:anchor,active:active,init:init,buy:buy,eat:eat,status:status,tick:tick,draw:draw,buildCards:buildCards,updateCards:updateCards,choices:choices,foods:foods,segments:segments,level:level,segmentSeconds:SEGMENT_SECONDS,setSegment:setSegment,chooseDrink:chooseDrink,staminaCost:staminaCost,currentVisual:function(){return visualSegment;},arenaKinds:segments.map(function(s){return s.arena;}),landmarkKinds:segments.map(function(s){return s.landmark;}),artCache:function(){return ART_CACHE.size;},styleVersion:'8.25.0',periods:['1988','1997'],baseGrammar:ESTATE_BASE_GRAMMAR.slice(),baseCache:function(){return ESTATE_BASE_CACHE.size;}};
+  root.CASTLE_ESTATE={economy:economy,income:income,tuning:tuning,STAGE_TUNING:STAGE_TUNING,neighbourhoodPose:neighbourhoodPose,finishRunner:finishRunner,ambientKind:ambientKind,streetGagPose:streetGagPose,landmarkDetails:landmarkDetails,pigeonPose:pigeonPose,periodMaterials:periodMaterials,ambientPose:ambientPose,facadeCondition:facadeCondition,facadeWear:facadeWear,residentFatigue:residentFatigue,backgroundRoom:backgroundRoom,roomLight:roomLight,availableChoices:availableChoices,serviceDoor:serviceDoor,runnerTarget:runnerTarget,doorOpen:doorOpen,advanceRunner:advanceRunner,surrenderPose:surrenderPose,finishTick:function(g,dt){g.estate.p.action=g.estate.e.action=null;g.estate.bottles=[];g.estate.glass=[];g.estate.impacts=[];TACTICS.finish(g,dt);},scenePalette:scenePalette,drawScenery:function(ctx,g){drawArenaScene(ctx,g,segmentOf(g));},baseLayout:baseLayout,anchor:anchor,active:active,init:init,buy:buy,eat:eat,status:status,tick:tick,draw:draw,buildCards:buildCards,updateCards:updateCards,choices:choices,foods:foods,segments:segments,level:level,segmentSeconds:SEGMENT_SECONDS,setSegment:setSegment,chooseDrink:chooseDrink,staminaCost:staminaCost,currentVisual:function(){return visualSegment;},arenaKinds:segments.map(function(s){return s.arena;}),landmarkKinds:segments.map(function(s){return s.landmark;}),artCache:function(){return ART_CACHE.size;},styleVersion:'8.25.0',periods:['1988','1997'],baseGrammar:ESTATE_BASE_GRAMMAR.slice(),baseCache:function(){return ESTATE_BASE_CACHE.size;}};
 })(window);
