@@ -1,5 +1,14 @@
 # Castle Calamity
 
+### v8.28.0 — gagi w każdej epoce i bitwa z puentą
+
+- osiem nowych scenek w epokach III–VI i dopisane puenty starszych gagów; powtórka bitwy pokazuje inny żart,
+- zamek zapada się do końca, zanim pojawi się wynik; po bitwie wojska cieszą się albo uciekają, a czasem na gruzach zostaje król,
+- radca Gafa na planszy wyniku: żart i prawdziwa rada policzona z tej bitwy,
+- poprawny numer następnej epoki na przycisku i czas bitwy bez pauz.
+
+Opis zasad i testów: `docs/GAGI-I-FINAL-BITWY-V8.28.md`.
+
 ### v8.27.0 — uczciwe Osiedle i krótszy finał średniowiecza
 
 Etapy Osiedla uruchamiane z listy testów mają teraz jedną jawną tabelę
