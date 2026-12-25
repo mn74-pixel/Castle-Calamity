@@ -1,5 +1,16 @@
 # Changelog
 
+## 8.27.0 — uczciwe Osiedle i krótszy finał średniowiecza
+
+- Osiedle: „Powtórz” zaczyna od nowa ten sam etap; wygrana prowadzi do następnego, a po dwunastym do listy etapów,
+- Osiedle: jawna tabela trudności 12 etapów, morale i dochód takie same dla obu stron,
+- Osiedle: obrażenia butelek 65/150/255 → 55/120/195; premia za wejście oddziału do klatki równa jego cenie,
+- Osiedle: dwaj Kieszonkowcy spotykający się twarzą w twarz walczą, zamiast stać bez końca,
+- Osiedle: krótkie napisy na kartach („BRAK 13”, „PAUZA”), równe karty i nieucięte numery skrótów,
+- średniowiecze 11: zamek wroga 3200 → 2100, dochód wroga 1,54 → 1,48, rekrutacja co 2,9 → 3,15 s, bez murarza po stronie wroga,
+- średniowiecze 12: zamek wroga 4300 → 2600, dochód wroga 1,58 → 1,52, rekrutacja co 2,8 → 3,05 s, bez murarza po stronie wroga; Król Demonów 1700 → 1500 HP, pancerz 28 → 24,
+- testy: poprawiono próbę pauzy, która zostawiała otwartą sesję testową i zatrzymywała główny zestaw na sprawdzeniu pieczęci.
+
 ## 8.26.0 — bitwa bez korka
 
 - trzy tory marszu; zablokowana jednostka zmienia tor albo przechodzi obok, więc pod zamkiem nie powstaje kolejka,
