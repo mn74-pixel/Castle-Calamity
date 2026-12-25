@@ -610,7 +610,7 @@ window.__QA = {
   ,endScreenAudit: function(){
     var old=showEnd,calls=[];showEnd=function(w){calls.push(w);};
     this.cleanField(0);G.e.hp=0;for(var i=0;i<60;i++)tick(1/60);var early=calls.length;
-    for(i=0;i<240;i++)tick(1/60);var shown=calls.length,won=calls[0];
+    for(i=0;i<420;i++)tick(1/60);var shown=calls.length,won=calls[0]; // z epilogiem pokaz trwa 5,9 s
     calls=[];this.cleanField(0);G.e.hp=0;for(i=0;i<30;i++)tick(1/60);var quitShown=finishBattle();finishBattle();
     showEnd=old;return {early:early,shown:shown,won:won,quitShown:quitShown?calls.length:0,quitKeepsBattle:!!G};
   }
@@ -908,6 +908,8 @@ sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
 vm.runInContext(inline[0], sandbox, { filename: "audio-vars.js" });
 vm.runInContext(fs.readFileSync(path.join(root, "content", "gags.js"), "utf8"), sandbox, { filename: "gags.js" });
+vm.runInContext(fs.readFileSync(path.join(root, "content", "gagi-v828.js"), "utf8"), sandbox, { filename: "gagi-v828.js" });
+vm.runInContext(fs.readFileSync(path.join(root, "content", "doradca-v828.js"), "utf8"), sandbox, { filename: "doradca-v828.js" });
 vm.runInContext(fs.readFileSync(path.join(root, "content", "i18n.js"), "utf8"), sandbox, { filename: "i18n.js" });
 vm.runInContext(fs.readFileSync(path.join(root, "content", "eras.js"), "utf8"), sandbox, { filename: "eras.js" });
 vm.runInContext(fs.readFileSync(path.join(root, "content", "future-eras-v73.js"), "utf8"), sandbox, { filename: "future-eras-v73.js" });
@@ -1031,7 +1033,7 @@ let lang=qa.setLang("en");
 check(lang.lang==="en"&&lang.stored==="en"&&lang.play==="TO BATTLE"&&lang.warrior==="Warrior"&&lang.level1==="Green Fields", "lokalizacja angielska zmienia interfejs, dane i zapisuje wybór");
 const briefingEn=qa.briefingAudit();check(briefingEn.body.indexOf("three fireballs")>=0&&briefingEn.units===4,"angielski raport Króla Demonów korzysta ze słownika");
 qa.tutorialStart();let tutInfo=qa.tutorialInfo();check(tutInfo.text.indexOf("enemy castle")>=0&&tutInfo.next==="NEXT"&&tutInfo.skip==="SKIP", "angielski samouczek korzysta ze słownika");qa.tutorialStop();
-qa.load(1);let endEn=qa.endScene(false);check(endEn.title==="Defeat!"&&endEn.body.indexOf("castle fell")>=0&&endEn.stats.indexOf("Battle time")>=0, "angielski ekran końca bitwy jest przetłumaczony");
+qa.load(1);let endEn=qa.endScene(false);check(endEn.title==="Defeat!"&&/^[A-Z][^ąćęłńóśźż{}]+\.\nTry again!$/.test(endEn.body)&&endEn.stats.indexOf("Battle time")>=0, "angielski ekran końca bitwy jest przetłumaczony");
 lang=qa.setLang("pl");
 check(lang.lang==="pl"&&lang.play==="DO BOJU"&&lang.warrior==="Wojownik", "powrót do lokalizacji polskiej");
 const briefingAudit=qa.briefingAudit();

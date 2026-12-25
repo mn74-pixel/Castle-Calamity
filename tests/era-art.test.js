@@ -11,7 +11,8 @@ for(let i=0;i<120;i++)frame('industrial',1);
 assert.equal(allocations,firstCount,'static architecture must be reused across frames');
 castle.hp=20;const damaged=frame('industrial',1);assert.notDeepEqual(damaged,intact,'cached art must still show current damage');
 assert.equal(allocations,firstCount,'damage must not allocate static architecture');castle.hp=100;
-castle.collapseT=.5;assert.notDeepEqual(frame('industrial',1),intact,'collapse still animates cached architecture');castle.collapseT=0;
+// Since v8.28 the engine sinks a falling castle (see gagi-v828.test.js); walls no longer fade into glass.
+castle.collapseT=.5;assert.deepEqual(frame('industrial',1),intact,'a falling castle keeps solid walls');castle.collapseT=0;
 const signatures=new Set();
 for(const era of ['early-modern','industrial','electric','modern','orbital'])for(let level=1;level<=(era==='early-modern'?6:4);level++){
   castle.w=200;castle.h=260;signatures.add(frame(era,level).toString('base64'));
@@ -20,4 +21,4 @@ for(const era of ['early-modern','industrial','electric','modern','orbital'])for
 assert.ok(signatures.size>=20,'each era has its own silhouette and visible early level upgrades');
 // The cache is bounded: visiting 14 variants evicts the initial frame.
 const before=allocations;frame('industrial',1);assert.equal(allocations,before+1,'old campaigns must not accumulate cached artwork');
-console.log('OK art v7.4: 22 later levels, phone scaling, reused static art, live damage and collapse, bounded cache');
+console.log('OK art v7.4: 22 later levels, phone scaling, reused static art, live damage, solid falling walls, bounded cache');
