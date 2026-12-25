@@ -534,3 +534,12 @@ Status: **wdrożone i sprawdzone automatycznie**, telefon do testu gracza
 - jawna tabela trudności etapów, słabsze butelki, czytelne karty,
 - poziomy 11 i 12 średniowiecza rozstrzygają się na polu, bez odbudowy murów wroga,
 - następny krok: ocena trudności przez gracza na prawdziwym telefonie.
+
+## v8.28 — gagi w każdej epoce i bitwa z puentą
+
+Status: **wdrożone i sprawdzone automatycznie**
+
+- osiem scenek w epokach III–VI, puenty starszych gagów, inny gag przy powtórce,
+- pełny finał bitwy przed planszą wyniku i trzy rzadkie epilogi na gruzach,
+- radca Gafa: rada wynika z danych bitwy, nigdy nie zmienia rozgrywki,
+- szczegóły: `GAGI-I-FINAL-BITWY-V8.28.md`.
