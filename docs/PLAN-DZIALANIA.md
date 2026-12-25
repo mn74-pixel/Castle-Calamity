@@ -525,3 +525,12 @@ Status: **wdrożone i sprawdzone automatycznie**, telefon do testu gracza
 - odrzut, upadek i zamach poprawiają czucie ciosu bez zmiany tempa walki,
 - pauza na telefonie wraca do gry po dotknięciu ekranu,
 - następny krok: test na prawdziwym telefonie i ocena trudności poziomów 11 i 12.
+
+## v8.27 — uczciwe Osiedle i krótszy finał średniowiecza
+
+Status: **wdrożone i sprawdzone automatycznie**, telefon do testu gracza
+
+- powtórka i przejście do następnego etapu działają na liście 12 etapów Osiedla,
+- jawna tabela trudności etapów, słabsze butelki, czytelne karty,
+- poziomy 11 i 12 średniowiecza rozstrzygają się na polu, bez odbudowy murów wroga,
+- następny krok: ocena trudności przez gracza na prawdziwym telefonie.

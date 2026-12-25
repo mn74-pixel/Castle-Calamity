@@ -17,7 +17,7 @@ odrębne sylwetki, trzy fazy i czytelne zapowiedzi ataków.
 
 ## Poziom 12 — Król Demonów
 
-- 1700 HP, walka dystansowa i 250 złota nagrody.
+- 1500 HP (od v8.27), walka dystansowa i 250 złota nagrody.
 - Liczba kul ognia rośnie wraz z fazą: jedna, dwie, następnie trzy.
 - Portal ma 1,45 sekundy zapowiedzi i może utrzymywać najwyżej dwóch sług.
 - Od fazy 2 boss potrafi zapowiedzieć teleport i odsunąć się w stronę zamku.
